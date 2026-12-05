@@ -466,6 +466,7 @@ void G_FreeEdict (edict_t *ed)
 }
 
 
+
 /*
 ============
 G_TouchTriggers

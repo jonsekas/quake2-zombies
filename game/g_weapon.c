@@ -617,6 +617,28 @@ void rocket_touch (edict_t *ent, edict_t *other, cplane_t *plane, csurface_t *su
 	G_FreeEdict (ent);
 }
 
+void Rocket_Loop(edict_t* self)
+{
+	vec3_t forward;
+	float speed;
+
+	if (level.time >= self->delay) {
+		G_FreeEdict(self);
+		return;
+	}
+
+	speed = VectorLength(self->velocity);
+
+	self->s.angles[YAW] += 36;
+
+	AngleVectors(self->s.angles, forward, NULL, NULL);
+
+	VectorScale(forward, speed, self->velocity);
+
+	self->nextthink = level.time + FRAMETIME;
+ 
+}
+
 void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius, int radius_damage)
 {
 	edict_t	*rocket;
@@ -635,8 +657,9 @@ void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed
 	rocket->s.modelindex = gi.modelindex ("models/objects/rocket/tris.md2");
 	rocket->owner = self;
 	rocket->touch = rocket_touch;
-	rocket->nextthink = level.time + 8000/speed;
-	rocket->think = G_FreeEdict;
+	rocket->delay = level.time + 8000 / speed;
+	rocket->nextthink = level.time + FRAMETIME;
+	rocket->think = Rocket_Loop;
 	rocket->dmg = damage;
 	rocket->radius_dmg = radius_damage;
 	rocket->dmg_radius = damage_radius;

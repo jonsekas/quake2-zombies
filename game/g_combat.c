@@ -21,6 +21,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "g_local.h"
 
+static qboolean was_headshot;
+
 /*
 ============
 CanDamage
@@ -104,6 +106,16 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 			level.killed_monsters++;
 			if (coop->value && attacker->client)
 				attacker->client->resp.score++;
+			if (attacker->client)
+			{
+				if (was_headshot)
+				{
+					attacker->client->resp.points += POINTS_KILL_HEADSHOT;
+				}
+				else
+					attacker->client->resp.points += POINTS_KILL;
+				
+			}
 			// medics won't heal monsters that they kill themselves
 			if (strcmp(attacker->classname, "monster_medic") == 0)
 				targ->owner = attacker;
@@ -374,6 +386,16 @@ qboolean CheckTeamDamage (edict_t *targ, edict_t *attacker)
 	return false;
 }
 
+qboolean IsHeadshot(edict_t* targ, vec3_t point) 
+{
+	float height, hit;
+
+	height = targ->absmax[2] - targ->absmin[2];
+	hit = point[2] - targ->absmin[2];
+
+	return hit >= height * 0.8;
+
+}
 void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir, vec3_t point, vec3_t normal, int damage, int knockback, int dflags, int mod)
 {
 	gclient_t	*client;
@@ -382,6 +404,7 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 	int			asave;
 	int			psave;
 	int			te_sparks;
+	qboolean	repeat_pellet;
 
 	if (!targ->takedamage)
 		return;
@@ -421,6 +444,16 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 // bonus damage for suprising a monster
 	if (!(dflags & DAMAGE_RADIUS) && (targ->svflags & SVF_MONSTER) && (attacker->client) && (!targ->enemy) && (targ->health > 0))
 		damage *= 2;
+
+	was_headshot = false;
+	if (!(dflags & DAMAGE_RADIUS) && (targ->svflags & SVF_MONSTER) && (attacker->client) && (targ->health > 0) && IsHeadshot(targ, point))
+	{
+		was_headshot = true;
+		damage *= 2;
+		gi.cprintf(attacker, PRINT_HIGH, "HEADSHOT\n");
+	}
+	
+
 
 	if (targ->flags & FL_NO_KNOCKBACK)
 		knockback = 0;
@@ -500,6 +533,22 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 				targ->flags |= FL_NO_KNOCKBACK;
 			Killed (targ, inflictor, attacker, take, point);
 			return;
+		}
+
+		repeat_pellet = (mod == MOD_SHOTGUN || mod == MOD_SSHOTGUN ) && targ->monsterinfo.pellet_paid_frame == level.framenum;
+
+		if (attacker->client && (targ->svflags & SVF_MONSTER) && !(targ->monsterinfo.aiflags & AI_GOOD_GUY) && !repeat_pellet )
+		{
+			if (was_headshot)
+			{
+				attacker->client->resp.points += POINTS_HIT_HEADSHOT;
+			}
+			else
+			{
+				attacker->client->resp.points += POINTS_HIT;
+			}
+			targ->monsterinfo.pellet_paid_frame = level.framenum;
+			gi.cprintf(attacker, PRINT_HIGH, "Points: %i\n", attacker->client->resp.points);
 		}
 	}
 

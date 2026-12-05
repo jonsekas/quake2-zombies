@@ -442,6 +442,7 @@ typedef struct
 	int			lefty;
 	float		idle_time;
 	int			linkcount;
+	int			pellet_paid_frame;
 
 	int			power_armor_type;
 	int			power_armor_power;
@@ -860,6 +861,7 @@ typedef struct
 
 	int			game_helpchanged;
 	int			helpchanged;
+	int			papped[MAX_ITEMS];
 
 	qboolean	spectator;			// client is a spectator
 } client_persistant_t;
@@ -870,6 +872,7 @@ typedef struct
 	client_persistant_t	coop_respawn;	// what to set client->pers to on a respawn
 	int			enterframe;			// level.framenum the client entered the game
 	int			score;				// frags, etc
+	int			points;
 	vec3_t		cmd_angles;			// angles sent over in the last command
 
 	qboolean	spectator;			// client is a spectator
@@ -1111,3 +1114,4 @@ struct edict_s
 	monsterinfo_t	monsterinfo;
 };
 
+#include "g_zombies.h"

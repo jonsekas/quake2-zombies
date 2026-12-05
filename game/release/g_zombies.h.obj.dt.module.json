@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\release\\g_zombies.obj",
+            "outputs": [
+                ".\\release\\g_zombies.h.obj.dt.module.json",
+                ".\\release\\g_zombies.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

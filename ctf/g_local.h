@@ -1142,4 +1142,3 @@ struct edict_s
 //ZOID
 #include "g_ctf.h"
 //ZOID
-

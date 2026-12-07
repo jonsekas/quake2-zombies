@@ -991,6 +991,10 @@ void ClientCommand (edict_t *ent)
 		Cmd_PAP_f(ent);
 	else if (Q_stricmp(cmd, "spawnpack") == 0)
 		Cmd_SPPack_f(ent);
+	else if (Q_stricmp(cmd, "jugg") == 0)
+		Cmd_SPJugg_f(ent);
+	else if (Q_stricmp(cmd, "buy") == 0)
+		Cmd_Buy(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

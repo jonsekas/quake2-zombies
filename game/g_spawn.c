@@ -145,6 +145,7 @@ void SP_turret_base (edict_t *self);
 void SP_turret_driver (edict_t *self);
 
 void SP_Pack_A_Punch(edict_t* self);
+void SP_Juggernog(edict_t* self);
 
 
 spawn_t	spawns[] = {
@@ -262,7 +263,8 @@ spawn_t	spawns[] = {
 	{ "monster_jorg", SP_monster_jorg },
 
 	{ "monster_commander_body", SP_monster_commander_body },
-	{ "machine_ack", SP_Pack_A_Punch },
+	{ "machine_pack", SP_Pack_A_Punch },
+	{ "machine_jugg", SP_Juggernog },
 
 	{"turret_breach", SP_turret_breach},
 	{"turret_base", SP_turret_base},

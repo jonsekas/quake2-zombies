@@ -2,10 +2,20 @@
 #define POINTS_HIT 10;
 #define POINTS_KILL_HEADSHOT 100;
 #define POINTS_HIT_HEADSHOT 200;
+#define USE_RANGE 95
 #define PAP_COST 100
+#define JUGG_COST 100
+#define JUGG_MAX_HEALTH 125
+#define PAP_DAMAGE_MULT 2.5;
+
+#define PERK_JUGG 1
 
 void Cmd_PAP_f(edict_t* ent);
 
 void Cmd_SPPack_f(edict_t* ent);
 
+void Cmd_Buy(edict_t* ent);
 
+void Cmd_SPJugg_f(edict_t* ent);
+
+void SP_Juggernog(edict_t* self);

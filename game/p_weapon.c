@@ -24,6 +24,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 
 static qboolean	is_quad;
+static qboolean is_packed;
 static byte		is_silenced;
 
 
@@ -292,6 +293,7 @@ void Think_Weapon (edict_t *ent)
 	if (ent->client->pers.weapon && ent->client->pers.weapon->weaponthink)
 	{
 		is_quad = (ent->client->quad_framenum > level.framenum);
+		is_packed = ent->client->pers.papped[ITEM_INDEX(ent->client->pers.weapon)];
 		if (ent->client->silencer_shots)
 			is_silenced = MZ_SILENCED;
 		else
@@ -556,6 +558,8 @@ void weapon_grenade_fire (edict_t *ent, qboolean held)
 	radius = damage+40;
 	if (is_quad)
 		damage *= 4;
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
@@ -717,6 +721,8 @@ void weapon_grenadelauncher_fire (edict_t *ent)
 	radius = damage+40;
 	if (is_quad)
 		damage *= 4;
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
@@ -772,6 +778,8 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)
 		damage *= 4;
 		radius_damage *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 
@@ -821,6 +829,8 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 
 	if (is_quad)
 		damage *= 4;
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 	VectorSet(offset, 24, 8, ent->viewheight-8);
 	VectorAdd (offset, g_offset, offset);
@@ -989,6 +999,8 @@ void Machinegun_Fire (edict_t *ent)
 		damage *= 4;
 		kick *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	for (i=1 ; i<3 ; i++)
 	{
@@ -1132,6 +1144,8 @@ void Chaingun_Fire (edict_t *ent)
 		damage *= 4;
 		kick *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	for (i=0 ; i<3 ; i++)
 	{
@@ -1208,6 +1222,8 @@ void weapon_shotgun_fire (edict_t *ent)
 		damage *= 4;
 		kick *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	if (deathmatch->value)
 		fire_shotgun (ent, start, forward, damage, kick, 500, 500, DEFAULT_DEATHMATCH_SHOTGUN_COUNT, MOD_SHOTGUN);
@@ -1258,6 +1274,8 @@ void weapon_supershotgun_fire (edict_t *ent)
 		damage *= 4;
 		kick *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	v[PITCH] = ent->client->v_angle[PITCH];
 	v[YAW]   = ent->client->v_angle[YAW] - 5;
@@ -1323,6 +1341,8 @@ void weapon_railgun_fire (edict_t *ent)
 		damage *= 4;
 		kick *= 4;
 	}
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 
@@ -1400,6 +1420,8 @@ void weapon_bfg_fire (edict_t *ent)
 
 	if (is_quad)
 		damage *= 4;
+	if (is_packed)
+		damage *= PAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 

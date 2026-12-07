@@ -852,6 +852,7 @@ typedef struct
 	int			max_grenades;
 	int			max_cells;
 	int			max_slugs;
+	int			perks;
 
 	gitem_t		*weapon;
 	gitem_t		*lastweapon;

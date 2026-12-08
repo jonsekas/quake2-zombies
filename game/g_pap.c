@@ -88,5 +88,4 @@ void Cmd_SPPack_f(edict_t* ent)
 	Pack_Machine->s.origin[2] += ent->mins[2];
 	SP_Pack_A_Punch(Pack_Machine);
 
-
 }

@@ -6,7 +6,11 @@
 #define PAP_COST 100
 #define JUGG_COST 100
 #define JUGG_MAX_HEALTH 125
+#define INSTA_KILL_DURATION 300
+#define POWERUP_DROP_CHANCE 1.0
+#define POWERUP_LIFTIME 30
 #define PAP_DAMAGE_MULT 2.5;
+
 
 #define PERK_JUGG 1
 
@@ -19,3 +23,9 @@ void Cmd_Buy(edict_t* ent);
 void Cmd_SPJugg_f(edict_t* ent);
 
 void SP_Juggernog(edict_t* self);
+
+qboolean isInstakill(edict_t* targ, edict_t* attacker);
+
+qboolean Zombies_Pickup_Powerup(edict_t* ent, edict_t* other);
+
+void Drop_Powerup(edict_t* targ);

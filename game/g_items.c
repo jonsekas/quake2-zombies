@@ -50,7 +50,9 @@ static int	power_shield_index;
 #define HEALTH_TIMED		2
 
 void Use_Quad (edict_t *ent, gitem_t *item);
+void Use_InstaKill(edict_t* ent, gitem_t* item);
 static int	quad_drop_timeout_hack;
+static int	instakill_drop_timeout_hack;
 
 //======================================================================
 
@@ -176,7 +178,9 @@ qboolean Pickup_Powerup (edict_t *ent, edict_t *other)
 		if (((int)dmflags->value & DF_INSTANT_ITEMS) || ((ent->item->use == Use_Quad) && (ent->spawnflags & DROPPED_PLAYER_ITEM)))
 		{
 			if ((ent->item->use == Use_Quad) && (ent->spawnflags & DROPPED_PLAYER_ITEM))
-				quad_drop_timeout_hack = (ent->nextthink - level.time) / FRAMETIME;
+			{
+				quad_drop_timeout_hack = (ent->nextthink - level.time) / FRAMETIME;	
+			}
 			ent->item->use (other, ent->item);
 		}
 	}
@@ -1729,6 +1733,27 @@ always owned, never in the world
 		NULL,
 		0,
 /* precache */ ""
+	},
+
+	{
+		"item_instakill",
+		Zombies_Pickup_Powerup,
+		NULL,
+		NULL,
+		NULL,
+		"items/pkup.wav",
+		"models/items/quaddama/tris.md2", EF_ROTATE,
+		NULL,
+		/* icon */		"p_quad",
+		/* pickup */	"Insta Kill",
+		/* width */		2,
+				60,
+				NULL,
+				IT_POWERUP,
+				0,
+				NULL,
+				0,
+				/* precache */ "items/damage.wav items/damage2.wav items/damage3.wav"
 	},
 
 /*QUAKED item_breather (.3 .3 1) (-16 -16 -16) (16 16 16)

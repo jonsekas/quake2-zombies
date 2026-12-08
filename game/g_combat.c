@@ -108,6 +108,7 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 				attacker->client->resp.score++;
 			if (attacker->client)
 			{
+				Drop_Powerup(targ);
 				if (was_headshot)
 				{
 					attacker->client->resp.points += POINTS_KILL_HEADSHOT;
@@ -517,6 +518,10 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		return;
 
 // do the damage
+	if (isInstakill(targ, attacker))
+	{
+		take = targ->health;
+	}
 	if (take)
 	{
 		if ((targ->svflags & SVF_MONSTER) || (client))

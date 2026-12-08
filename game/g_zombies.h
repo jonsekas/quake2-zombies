@@ -1,15 +1,19 @@
-#define POINTS_KILL 50;
-#define POINTS_HIT 10;
-#define POINTS_KILL_HEADSHOT 100;
-#define POINTS_HIT_HEADSHOT 200;
+#define POINTS_KILL 50
+#define POINTS_HIT 10
+#define POINTS_KILL_HEADSHOT 100
+#define POINTS_HIT_HEADSHOT 20
 #define USE_RANGE 95
 #define PAP_COST 100
 #define JUGG_COST 100
 #define JUGG_MAX_HEALTH 125
 #define INSTA_KILL_DURATION 300
+#define DOUBLE_POINTS_DURATION 300
+#define DEATH_MACHINE_DURATION 300
 #define POWERUP_DROP_CHANCE 1.0
 #define POWERUP_LIFTIME 30
-#define PAP_DAMAGE_MULT 2.5;
+#define PAP_DAMAGE_MULT 2.5
+#define DOUBLE_POINTS_MULT 2
+#define NUKE_POINTS 400
 
 
 #define PERK_JUGG 1
@@ -26,6 +30,16 @@ void SP_Juggernog(edict_t* self);
 
 qboolean isInstakill(edict_t* targ, edict_t* attacker);
 
-qboolean Zombies_Pickup_Powerup(edict_t* ent, edict_t* other);
+qboolean Instakill_Pickup_Powerup(edict_t* ent, edict_t* other);
+
+qboolean Double_Points_Pickup_Powerup(edict_t* ent, edict_t* other);
+
+qboolean Max_Ammo_Pickup_Powerup(edict_t* ent, edict_t* other);
+
+qboolean Nuke_Pickup_Powerup(edict_t* ent, edict_t* other);
+
+qboolean Death_Machine_Pickup_Powerup(edict_t* ent, edict_t* other);
 
 void Drop_Powerup(edict_t* targ);
+
+int AddPoints(edict_t* player, int points);

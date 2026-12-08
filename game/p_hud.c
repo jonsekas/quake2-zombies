@@ -46,6 +46,8 @@ void MoveClientToIntermission (edict_t *ent)
 	// clean up powerup info
 	ent->client->quad_framenum = 0;
 	ent->client->instakill_framenum = 0;
+	ent->client->doublepoints_framenum = 0;
+	ent->client->deathmachine_framenum = 0;
 	ent->client->invincible_framenum = 0;
 	ent->client->breather_framenum = 0;
 	ent->client->enviro_framenum = 0;
@@ -456,6 +458,16 @@ void G_SetStats (edict_t *ent)
 	{
 		ent->client->ps.stats[STAT_TIMER_ICON] = gi.imageindex("p_quad");
 		ent->client->ps.stats[STAT_TIMER] = (ent->client->instakill_framenum - level.framenum) / 10;
+	}
+	else if (ent->client->doublepoints_framenum > level.framenum)
+	{
+		ent->client->ps.stats[STAT_TIMER_ICON] = gi.imageindex("p_quad");
+		ent->client->ps.stats[STAT_TIMER] = (ent->client->doublepoints_framenum - level.framenum) / 10;
+	}
+	else if (ent->client->deathmachine_framenum > level.framenum)
+	{
+		ent->client->ps.stats[STAT_TIMER_ICON] = gi.imageindex("p_quad");
+		ent->client->ps.stats[STAT_TIMER] = (ent->client->deathmachine_framenum - level.framenum) / 10;
 	}
 	else if (ent->client->invincible_framenum > level.framenum)
 	{

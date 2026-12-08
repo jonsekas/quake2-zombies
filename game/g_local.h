@@ -945,6 +945,10 @@ struct gclient_s
 	// powerup timers
 	float		quad_framenum;
 	float		instakill_framenum;
+	float		doublepoints_framenum;
+	float		deathmachine_framenum;
+	gitem_t		*deathmachine_old_weapon;
+	qboolean	deathmachine_gave_chaingun;
 	float		invincible_framenum;
 	float		breather_framenum;
 	float		enviro_framenum;

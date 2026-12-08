@@ -1,10 +1,10 @@
-\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_utils.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_turret.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_trigger.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_target.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_svcmds.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_spawn.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_save.obj
+\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_powerups.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_phys.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_perks.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_pap.obj
@@ -18,7 +18,6 @@
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_cmds.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_chase.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_ai.obj
-\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_move.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_medic.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_insane.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_infantry.obj
@@ -38,6 +37,7 @@
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_berserk.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_actor.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_weapon.obj
+\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_utils.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\q_shared.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\p_weapon.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\p_view.obj
@@ -49,7 +49,7 @@
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_soldier.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_parasite.obj
 \\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_mutant.obj
-\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\g_powerups.obj
+\\?\c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\m_move.obj
 c:\users\jdsek\onedrive\documents\github\quake2-zombies\game\release\gamex86.dll
 c:\users\jdsek\onedrive\documents\github\quake2-zombies\release\gamex86.lib
 c:\users\jdsek\onedrive\documents\github\quake2-zombies\release\gamex86.exp

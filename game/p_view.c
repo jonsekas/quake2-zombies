@@ -456,6 +456,22 @@ void SV_CalcBlend (edict_t *ent)
 		if (remaining > 30 || (remaining & 4))
 			SV_AddBlend(0, 0, 1, 0.08, ent->client->ps.blend);
 	}
+	else if (ent->client->doublepoints_framenum > level.framenum)
+	{
+		remaining = ent->client->doublepoints_framenum - level.framenum;
+		if (remaining == 30)	// beginning to fade
+			gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage2.wav"), 1, ATTN_NORM, 0);
+		if (remaining > 30 || (remaining & 4))
+			SV_AddBlend(0, 1, 0, 0.08, ent->client->ps.blend);
+	}
+	else if (ent->client->deathmachine_framenum > level.framenum)
+	{
+		remaining = ent->client->deathmachine_framenum - level.framenum;
+		if (remaining == 30)	// beginning to fade
+			gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage2.wav"), 1, ATTN_NORM, 0);
+		if (remaining > 30 || (remaining & 4))
+			SV_AddBlend(1, 0, 0, 0.08, ent->client->ps.blend);
+	}
 	else if (ent->client->invincible_framenum > level.framenum)
 	{
 		remaining = ent->client->invincible_framenum - level.framenum;

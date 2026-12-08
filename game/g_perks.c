@@ -34,12 +34,10 @@ void SP_Juggernog(edict_t* self)
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
 
 	gi.linkentity(self);
-
 }
 
 void Cmd_SPJugg_f(edict_t* ent)
 {
-
 	edict_t* Jugg_Machine;
 	vec3_t angles;
 	vec3_t dir;

@@ -2,7 +2,11 @@
 
 static char* Powerups[] =
 {
-	"item_instakill"
+	"item_instakill",
+	"item_doublepoints",
+	"item_maxammo",
+	"item_nuke",
+	"item_deathmachine"
 };
 
 static int powerup_index = 0;
@@ -24,9 +28,60 @@ qboolean isInstakill(edict_t* targ, edict_t* attacker)
 
 }
 
-qboolean Zombies_Pickup_Powerup(edict_t* ent, edict_t* other)
+qboolean Instakill_Pickup_Powerup(edict_t* ent, edict_t* other)
 {
 	other->client->instakill_framenum = level.framenum + INSTA_KILL_DURATION;
+	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
+	return true;
+}
+qboolean Double_Points_Pickup_Powerup(edict_t* ent, edict_t* other)
+{
+	other->client->doublepoints_framenum = level.framenum + DOUBLE_POINTS_DURATION;
+	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
+	return true;
+}
+qboolean Max_Ammo_Pickup_Powerup(edict_t* ent, edict_t* other)
+{
+	gitem_t* item;
+	int i;
+
+	for (i = 0; i < game.num_items; i++)
+	{
+		item = itemlist + i;
+		if (!item->pickup)
+			continue;
+		if (!(item->flags & IT_AMMO))
+			continue;
+		Add_Ammo(other, item, 1000);
+	}
+
+	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
+	return true;
+}
+qboolean Nuke_Pickup_Powerup(edict_t* ent, edict_t* other)
+{
+	edict_t* e;
+	int i;
+
+	for (i = 1, e = g_edicts + i; i < globals.num_edicts; i++, e++)
+	{
+		if (!e->inuse)
+			continue;
+		if (!(e->svflags & SVF_MONSTER))
+			continue;
+		if (e->monsterinfo.aiflags & AI_GOOD_GUY)
+			continue;
+		if (e->health <= 0)
+			continue;
+		T_Damage(e, world, world, vec3_origin, e->s.origin, vec3_origin, e->health, 0, DAMAGE_NO_PROTECTION, MOD_EXPLOSIVE);
+	}
+	AddPoints(other, NUKE_POINTS);
+	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
+	return true;
+}
+qboolean Death_Machine_Pickup_Powerup(edict_t* ent, edict_t* other)
+{
+	other->client->deathmachine_framenum = level.framenum + DEATH_MACHINE_DURATION;
 	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
 	return true;
 }
@@ -58,7 +113,17 @@ void Drop_Powerup(edict_t* targ)
 	dropped->nextthink = level.time + POWERUP_LIFTIME;
 }
 
-
+int AddPoints(edict_t* player, int points)
+{
+	if (!player->client)
+		return 0;
+	if (player->client->doublepoints_framenum > level.framenum)
+	{
+		points *= DOUBLE_POINTS_MULT;
+	}
+	player->client->resp.points += points;
+	return points;
+}
 
 
 

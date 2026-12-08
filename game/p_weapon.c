@@ -1175,7 +1175,7 @@ void Chaingun_Fire (edict_t *ent)
 
 	PlayerNoise(ent, start, PNOISE_WEAPON);
 
-	if (! ( (int)dmflags->value & DF_INFINITE_AMMO ) )
+	if (! ( (int)dmflags->value & DF_INFINITE_AMMO ) && !(ent->client->deathmachine_framenum > level.framenum) )
 		ent->client->pers.inventory[ent->client->ammo_index] -= shots;
 }
 

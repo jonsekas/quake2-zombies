@@ -111,10 +111,13 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 				Drop_Powerup(targ);
 				if (was_headshot)
 				{
-					attacker->client->resp.points += POINTS_KILL_HEADSHOT;
+					AddPoints(attacker, POINTS_KILL_HEADSHOT);
 				}
 				else
-					attacker->client->resp.points += POINTS_KILL;
+				{
+					AddPoints(attacker, POINTS_KILL);
+				}
+					
 				
 			}
 			// medics won't heal monsters that they kill themselves
@@ -546,11 +549,11 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		{
 			if (was_headshot)
 			{
-				attacker->client->resp.points += POINTS_HIT_HEADSHOT;
+				AddPoints(attacker, POINTS_HIT_HEADSHOT);
 			}
 			else
 			{
-				attacker->client->resp.points += POINTS_HIT;
+				AddPoints(attacker, POINTS_HIT);
 			}
 			targ->monsterinfo.pellet_paid_frame = level.framenum;
 			gi.cprintf(attacker, PRINT_HIGH, "Points: %i\n", attacker->client->resp.points);

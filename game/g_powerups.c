@@ -81,6 +81,26 @@ qboolean Nuke_Pickup_Powerup(edict_t* ent, edict_t* other)
 }
 qboolean Death_Machine_Pickup_Powerup(edict_t* ent, edict_t* other)
 {
+	if (other->client->deathmachine_framenum <= level.framenum)
+	{
+		other->client->deathmachine_old_weapon = other->client->pers.weapon;
+		if (other->client->pers.inventory[ITEM_INDEX(FindItem("chaingun"))] == 0)
+		{
+			other->client->deathmachine_gave_chaingun = true;
+			other->client->pers.inventory[ITEM_INDEX(FindItem("chaingun"))] = 1;
+		}
+		else
+		{
+			other->client->deathmachine_gave_chaingun = false;
+		}
+		if (other->client->pers.inventory[ITEM_INDEX(FindItem("bullets"))] < DEATH_MACHINE_MIN_BULLETS)
+		{
+			other->client->pers.inventory[ITEM_INDEX(FindItem("bullets"))] = DEATH_MACHINE_MIN_BULLETS;
+		}
+		Use_Weapon(other, FindItem("chaingun"));
+
+	}
+
 	other->client->deathmachine_framenum = level.framenum + DEATH_MACHINE_DURATION;
 	gi.sound(ent, CHAN_ITEM, gi.soundindex("items/damage.wav"), 1, ATTN_NORM, 0);
 	return true;
@@ -125,5 +145,23 @@ int AddPoints(edict_t* player, int points)
 	return points;
 }
 
+void Death_Machine_Check_Expire(edict_t* ent)
+{
+	if (ent->client->deathmachine_framenum <= level.framenum && ent->client->deathmachine_old_weapon != NULL)
+	{
+		if (ent->client->deathmachine_gave_chaingun)
+		{
+			ent->client->pers.inventory[ITEM_INDEX(FindItem("chaingun"))] = 0;
+		}
+		if (ent->client->deathmachine_old_weapon->ammo && ent->client->pers.inventory[ITEM_INDEX(FindItem(ent->client->deathmachine_old_weapon->ammo))] == 0)
+		{
+			NoAmmoWeaponChange(ent);
+		}
+		else
+			Use_Weapon(ent, ent->client->deathmachine_old_weapon);
 
+		ent->client->deathmachine_old_weapon = NULL;
+
+	}
+}
 

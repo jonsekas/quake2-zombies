@@ -1013,6 +1013,7 @@ void ClientEndServerFrame (edict_t *ent)
 		G_SetStats (ent);
 		return;
 	}
+	Death_Machine_Check_Expire(ent);
 
 	AngleVectors (ent->client->v_angle, forward, right, up);
 

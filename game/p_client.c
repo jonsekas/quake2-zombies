@@ -545,6 +545,7 @@ void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 	self->client->instakill_framenum = 0;
 	self->client->doublepoints_framenum = 0;
 	self->client->deathmachine_framenum = 0;
+	self->client->deathmachine_old_weapon = NULL;
 	self->client->invincible_framenum = 0;
 	self->client->breather_framenum = 0;
 	self->client->enviro_framenum = 0;

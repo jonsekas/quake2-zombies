@@ -14,6 +14,7 @@
 #define PAP_DAMAGE_MULT 2.5
 #define DOUBLE_POINTS_MULT 2
 #define NUKE_POINTS 400
+#define DEATH_MACHINE_MIN_BULLETS 3
 
 
 #define PERK_JUGG 1
@@ -43,3 +44,9 @@ qboolean Death_Machine_Pickup_Powerup(edict_t* ent, edict_t* other);
 void Drop_Powerup(edict_t* targ);
 
 int AddPoints(edict_t* player, int points);
+
+void Use_Weapon(edict_t *ent, gitem_t *inv);
+
+void Death_Machine_Check_Expire(edict_t* ent);
+
+void NoAmmoWeaponChange(edict_t* ent);

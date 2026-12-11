@@ -184,6 +184,15 @@ void ChangeWeapon (edict_t *ent)
 		ent->client->grenade_time = 0;
 	}
 
+	if (ent->client->deathmachine_framenum > level.framenum && ent->client->pers.weapon == FindItem("chaingun"))
+	{
+		ent->client->deathmachine_framenum = 0;
+		ent->client->deathmachine_old_weapon = NULL;
+		if (ent->client->deathmachine_gave_chaingun)
+		{
+			ent->client->pers.inventory[ITEM_INDEX(FindItem("chaingun"))] = 0;
+		}
+	}
 	ent->client->pers.lastweapon = ent->client->pers.weapon;
 	ent->client->pers.weapon = ent->client->newweapon;
 	ent->client->newweapon = NULL;
@@ -319,6 +328,7 @@ void Use_Weapon (edict_t *ent, gitem_t *item)
 	if (item == ent->client->pers.weapon)
 		return;
 
+	if (item->ammo && !g_select_empty->value && !(item->flags & IT_AMMO))
 	if (item->ammo && !g_select_empty->value && !(item->flags & IT_AMMO))
 	{
 		ammo_item = FindItem(item->ammo);

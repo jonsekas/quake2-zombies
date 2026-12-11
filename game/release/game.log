@@ -1,7 +1,7 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(536,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
   g_ai.c
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced parameter
   g_chase.c
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\g_ai.c(771,47): warning C4100: 'dist': unreferenced parameter
   g_cmds.c
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\g_cmds.c(34,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\g_cmds.c(57,2): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -276,7 +276,6 @@ C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_chick.c(353,61): 
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_chick.c(353,41): warning C4100: 'inflictor': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_chick.c(430,59): warning C4100: 'eta': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_chick.c(619,42): warning C4100: 'other': unreferenced parameter
-  m_flash.c
   m_flipper.c
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_flipper.c(223,67): warning C4100: 'damage': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_flipper.c(223,57): warning C4100: 'kick': unreferenced parameter
@@ -351,9 +350,9 @@ C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_medic.c(413,90): 
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_medic.c(413,61): warning C4100: 'attacker': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_medic.c(413,41): warning C4100: 'inflictor': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_medic.c(494,59): warning C4100: 'eta': unreferenced parameter
+  m_move.c
   Generating Code...
   Compiling...
-  m_move.c
   m_mutant.c
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_mutant.c(62,44): warning C4100: 'other': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\m_mutant.c(308,85): warning C4100: 'surf': unreferenced parameter
@@ -401,12 +400,12 @@ C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(179,43):
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(179,28): warning C4100: 'self': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(211,46): warning C4100: 'inflictor': unreferenced parameter
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(501,91): warning C4100: 'point': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(934,89): warning C4100: 'point': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(934,60): warning C4100: 'attacker': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(934,40): warning C4100: 'inflictor': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1373,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1378,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1418,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(935,89): warning C4100: 'point': unreferenced parameter
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(935,60): warning C4100: 'attacker': unreferenced parameter
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(935,40): warning C4100: 'inflictor': unreferenced parameter
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1374,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1379,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_client.c(1419,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   p_hud.c
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_hud.c(237,4): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_hud.c(248,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
@@ -414,42 +413,6 @@ C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_hud.c(248,3): war
   p_view.c
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_view.c(42,27): warning C4100: 'angles': unreferenced parameter
   p_weapon.c
-  q_shared.c
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(266,40): warning C4100: 'f': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(312,7): warning C4459: declaration of 'i' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(305,7):
-      see declaration of 'i'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(315,9): warning C4459: declaration of 'corners' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(306,9):
-      see declaration of 'corners'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(418,86): warning C4100: 'p': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(418,62): warning C4100: 'emaxs': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(418,48): warning C4100: 'emins': unreferenced parameter
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(658,7): warning C4459: declaration of 'i' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(305,7):
-      see declaration of 'i'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(764,7): warning C4459: declaration of 'i' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(305,7):
-      see declaration of 'i'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(841,7): warning C4459: declaration of 'i' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(305,7):
-      see declaration of 'i'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(876,3): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(897,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(923,2): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(1056,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(1163,7): warning C4459: declaration of 'i' hides global declaration
-      C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(305,7):
-      see declaration of 'i'
-  
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(1234,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(1230,8): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\q_shared.c(1334,4): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
   Generating Code...
 C:\Users\jdsek\OneDrive\Documents\GitHub\quake2-zombies\game\p_hud.c(426,1): warning C4701: potentially uninitialized local variable 'cells' used
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp

@@ -995,6 +995,14 @@ void ClientCommand (edict_t *ent)
 		Cmd_SPJugg_f(ent);
 	else if (Q_stricmp(cmd, "buy") == 0)
 		Cmd_Buy(ent);
+	else if (Q_stricmp(cmd, "phd") == 0)
+		Cmd_SPPHD_f(ent);
+	else if (Q_stricmp(cmd, "doubletap") == 0)
+		Cmd_SPDT_f(ent);
+	else if (Q_stricmp(cmd, "staminup") == 0)
+		Cmd_SPStaminup_f(ent);
+	else if (Q_stricmp(cmd, "quickrevive") == 0)
+		Cmd_SPQuickrevive_f(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

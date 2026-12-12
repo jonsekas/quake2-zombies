@@ -1614,6 +1614,10 @@ void ClientThink (edict_t *ent, usercmd_t *ucmd)
 			client->ps.pmove.pm_type = PM_NORMAL;
 
 		client->ps.pmove.gravity = sv_gravity->value;
+		if (client->pers.perks & PERK_STAMINUP)
+		{
+			client->ps.pmove.gravity *= STAMINUP_GRAV_MULT;
+		}
 		pm.s = client->ps.pmove;
 
 		for (i=0 ; i<3 ; i++)

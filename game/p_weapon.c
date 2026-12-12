@@ -24,7 +24,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 
 static qboolean	is_quad;
-static qboolean is_packed;
+static qboolean  is_packed;
+static qboolean  is_doubletapped;
 static byte		is_silenced;
 
 
@@ -303,12 +304,18 @@ void Think_Weapon (edict_t *ent)
 	{
 		is_quad = (ent->client->quad_framenum > level.framenum);
 		is_packed = ent->client->pers.papped[ITEM_INDEX(ent->client->pers.weapon)];
+		is_doubletapped = ent->client->pers.papped[ITEM_INDEX(ent->client->pers.weapon)];
 		if (ent->client->silencer_shots)
 			is_silenced = MZ_SILENCED;
 		else
 			is_silenced = 0;
 		ent->client->pers.weapon->weaponthink (ent);
+		if (ent->client->pers.perks & PERK_DOUBLETAP && ent->client->weaponstate == WEAPON_FIRING && ent->client->pers.weapon && ent->client->pers.weapon->weaponthink)
+		{
+			ent->client->pers.weapon->weaponthink(ent);
+		}
 	}
+
 }
 
 
@@ -572,6 +579,8 @@ void weapon_grenade_fire (edict_t *ent, qboolean held)
 		damage *= 4;
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
@@ -735,6 +744,8 @@ void weapon_grenadelauncher_fire (edict_t *ent)
 		damage *= 4;
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
@@ -792,6 +803,8 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 
@@ -843,6 +856,8 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 		damage *= 4;
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 	VectorSet(offset, 24, 8, ent->viewheight-8);
 	VectorAdd (offset, g_offset, offset);
@@ -1013,6 +1028,8 @@ void Machinegun_Fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	for (i=1 ; i<3 ; i++)
 	{
@@ -1158,6 +1175,8 @@ void Chaingun_Fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	for (i=0 ; i<3 ; i++)
 	{
@@ -1236,6 +1255,8 @@ void weapon_shotgun_fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	if (deathmatch->value)
 		fire_shotgun (ent, start, forward, damage, kick, 500, 500, DEFAULT_DEATHMATCH_SHOTGUN_COUNT, MOD_SHOTGUN);
@@ -1288,6 +1309,8 @@ void weapon_supershotgun_fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	v[PITCH] = ent->client->v_angle[PITCH];
 	v[YAW]   = ent->client->v_angle[YAW] - 5;
@@ -1355,6 +1378,8 @@ void weapon_railgun_fire (edict_t *ent)
 	}
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 
@@ -1434,6 +1459,8 @@ void weapon_bfg_fire (edict_t *ent)
 		damage *= 4;
 	if (is_packed)
 		damage *= PAP_DAMAGE_MULT;
+	if (is_doubletapped)
+		damage *= DOUBLETAP_DAMAGE_MULT;
 
 	AngleVectors (ent->client->v_angle, forward, right, NULL);
 

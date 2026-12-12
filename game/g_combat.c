@@ -507,6 +507,13 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		save = damage;
 	}
 
+	if (client && client->pers.perks & PERK_PHD && (targ == attacker && dflags & DAMAGE_RADIUS || mod == MOD_FALLING))
+	{
+		take = 0;
+		save = damage;
+	}
+
+
 	psave = CheckPowerArmor (targ, point, normal, take, dflags);
 	take -= psave;
 
@@ -534,7 +541,15 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 
 
 		targ->health = targ->health - take;
-			
+		if (targ->client && targ->client->pers.perks & PERK_QUICKREVIVE && targ->health <= 0)
+		{
+			targ->max_health = MAX_HEALTH;
+			targ->health = MAX_HEALTH;
+			targ->client->pers.perks = 0;
+			targ->client->invincible_framenum = level.framenum + QUICK_REVIVE_INVINCIBLE_TIME;
+
+		}
+
 		if (targ->health <= 0)
 		{
 			if ((targ->svflags & SVF_MONSTER) || (client))

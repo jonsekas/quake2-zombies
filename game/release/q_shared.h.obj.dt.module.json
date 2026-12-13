@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": ".\\release\\q_shared.obj",
+            "primary-output": ".\\release\\q_shared.h.obj.dt.obj",
             "outputs": [
                 ".\\release\\q_shared.h.obj.dt.module.json",
                 ".\\release\\q_shared.h.obj.dt.d.json"

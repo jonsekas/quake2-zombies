@@ -3,16 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_machine.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_pap.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_perks.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_perks.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_spawn.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_local.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_zombies.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\q_shared.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\q_shared.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\p_view.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_items.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_items.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_zombies.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_hud.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\p_hud.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_cmds.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -35,28 +63,8 @@
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_weapon.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_spawn.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_weapon.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\p_weapon.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_local.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_pap.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\p_view.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_hud.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\p_hud.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_phys.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -87,10 +95,6 @@
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_ai.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\g_machine.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\m_soldier.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{99BC3F01-A7EE-4881-939F-8A5EB75E1973}|game\\game.vcxproj|solutionrelative:game\\m_soldier.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -110,11 +114,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 9,
               "Title": "p_hud.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_hud.c",
               "RelativeDocumentMoniker": "game\\p_hud.c",
@@ -129,27 +133,27 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "g_zombies.h",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h",
-              "RelativeDocumentMoniker": "game\\g_zombies.h",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h",
-              "RelativeToolTip": "game\\g_zombies.h",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAAFcAAABIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-11T02:02:41.733Z",
+              "DocumentIndex": 0,
+              "Title": "g_machine.c",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c",
+              "RelativeDocumentMoniker": "game\\g_machine.c",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c",
+              "RelativeToolTip": "game\\g_machine.c",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACIAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-06T17:15:33.971Z",
               "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "g_perks.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_perks.c",
               "RelativeDocumentMoniker": "game\\g_perks.c",
               "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_perks.c",
               "RelativeToolTip": "game\\g_perks.c",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAANUAAAAAAAAAAAAYwOYAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-07T02:22:12.099Z",
               "EditorCaption": "",
@@ -157,27 +161,97 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "g_combat.c",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_combat.c",
-              "RelativeDocumentMoniker": "game\\g_combat.c",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_combat.c",
-              "RelativeToolTip": "game\\g_combat.c",
-              "ViewState": "AgIAABcCAAAAAAAAAIAwwCYCAAADAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "g_spawn.c",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c",
+              "RelativeDocumentMoniker": "game\\g_spawn.c",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c",
+              "RelativeToolTip": "game\\g_spawn.c",
+              "ViewState": "AgIAAA4AAAAAAAAAAIAwwBgBAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-27T23:26:40.535Z",
+              "WhenOpened": "2026-12-11T23:54:53.984Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "g_local.h",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h",
+              "RelativeDocumentMoniker": "game\\g_local.h",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h",
+              "RelativeToolTip": "game\\g_local.h",
+              "ViewState": "AgIAAMoDAAAAAAAAAIAwwPoDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-02T02:26:40.086Z",
               "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "g_pap.c",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c",
+              "RelativeDocumentMoniker": "game\\g_pap.c",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c",
+              "RelativeToolTip": "game\\g_pap.c",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFEAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-04T01:51:26.013Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "g_zombies.h",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h",
+              "RelativeDocumentMoniker": "game\\g_zombies.h",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_zombies.h",
+              "RelativeToolTip": "game\\g_zombies.h",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAFsAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-11T02:02:41.733Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "q_shared.h",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\q_shared.h",
+              "RelativeDocumentMoniker": "game\\q_shared.h",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\q_shared.h",
+              "RelativeToolTip": "game\\q_shared.h",
+              "ViewState": "AgIAAFACAAAAAAAAAAAAAF4CAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-12T23:24:28.131Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "p_view.c",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c",
+              "RelativeDocumentMoniker": "game\\p_view.c",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c",
+              "RelativeToolTip": "game\\p_view.c",
+              "ViewState": "AgIAABcDAAAAAAAAAIAwwCoDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-08T01:29:03.436Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "g_items.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_items.c",
               "RelativeDocumentMoniker": "game\\g_items.c",
               "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_items.c",
               "RelativeToolTip": "game\\g_items.c",
-              "ViewState": "AgIAAKADAAAAAAAAAIAwwLIDAAACAAAAAAAAAA==",
+              "ViewState": "AgIAAEEFAAAAAAAAAIAwwFQFAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-02T15:23:22.402Z",
               "EditorCaption": "",
@@ -185,7 +259,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
               "Title": "g_cmds.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_cmds.c",
               "RelativeDocumentMoniker": "game\\g_cmds.c",
@@ -194,12 +268,24 @@
               "ViewState": "AgIAANkDAAAAAAAAAAAAAOsDAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-06T18:30:41.345Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 11,
+              "Title": "g_combat.c",
+              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_combat.c",
+              "RelativeDocumentMoniker": "game\\g_combat.c",
+              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_combat.c",
+              "RelativeToolTip": "game\\g_combat.c",
+              "ViewState": "AgIAABcCAAAAAAAAAIAwwCYCAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-11-27T23:26:40.535Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "g_powerups.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_powerups.c",
               "RelativeDocumentMoniker": "game\\g_powerups.c",
@@ -208,12 +294,11 @@
               "ViewState": "AgIAAIMAAAAAAAAAAIAwwIsAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-12T04:14:58.712Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 13,
               "Title": "p_client.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_client.c",
               "RelativeDocumentMoniker": "game\\p_client.c",
@@ -222,12 +307,11 @@
               "ViewState": "AgIAADsCAAAAAAAAAIAwwPQBAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-02T15:22:27.537Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 14,
               "Title": "g_weapon.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_weapon.c",
               "RelativeDocumentMoniker": "game\\g_weapon.c",
@@ -236,26 +320,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-12T00:55:17.6Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "g_spawn.c",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c",
-              "RelativeDocumentMoniker": "game\\g_spawn.c",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_spawn.c",
-              "RelativeToolTip": "game\\g_spawn.c",
-              "ViewState": "AgIAAPkAAAAAAAAAAAAAABABAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-12-11T23:54:53.984Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 15,
               "Title": "p_weapon.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_weapon.c",
               "RelativeDocumentMoniker": "game\\p_weapon.c",
@@ -264,54 +333,11 @@
               "ViewState": "AgIAAFQFAAAAAAAAAIAwwGQFAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-11-24T18:58:43.768Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "g_local.h",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h",
-              "RelativeDocumentMoniker": "game\\g_local.h",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_local.h",
-              "RelativeToolTip": "game\\g_local.h",
-              "ViewState": "AgIAAEwAAAAAAAAAAIAwwFwAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-02T02:26:40.086Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "g_pap.c",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c",
-              "RelativeDocumentMoniker": "game\\g_pap.c",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_pap.c",
-              "RelativeToolTip": "game\\g_pap.c",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAACwAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-12-04T01:51:26.013Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "p_view.c",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c",
-              "RelativeDocumentMoniker": "game\\p_view.c",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\p_view.c",
-              "RelativeToolTip": "game\\p_view.c",
-              "ViewState": "AgIAADcCAAAAAAAAAAAAAPcDAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-12-08T01:29:03.436Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "g_phys.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_phys.c",
               "RelativeDocumentMoniker": "game\\g_phys.c",
@@ -320,12 +346,11 @@
               "ViewState": "AgIAAJcBAAAAAAAAAIAwwKcBAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-12-09T01:58:27.247Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 17,
               "Title": "g_main.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_main.c",
               "RelativeDocumentMoniker": "game\\g_main.c",
@@ -338,7 +363,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 18,
               "Title": "g_utils.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_utils.c",
               "RelativeDocumentMoniker": "game\\g_utils.c",
@@ -351,7 +376,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 19,
               "Title": "g_utils.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\ctf\\g_utils.c",
               "RelativeDocumentMoniker": "ctf\\g_utils.c",
@@ -364,7 +389,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 20,
               "Title": "g_monster.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_monster.c",
               "RelativeDocumentMoniker": "game\\g_monster.c",
@@ -377,7 +402,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "g_misc.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_misc.c",
               "RelativeDocumentMoniker": "game\\g_misc.c",
@@ -390,7 +415,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "g_ai.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_ai.c",
               "RelativeDocumentMoniker": "game\\g_ai.c",
@@ -403,20 +428,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "g_machine.c",
-              "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c",
-              "RelativeDocumentMoniker": "game\\g_machine.c",
-              "ToolTip": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_machine.c",
-              "RelativeToolTip": "game\\g_machine.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-12-06T17:15:33.971Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "m_soldier.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\m_soldier.c",
               "RelativeDocumentMoniker": "game\\m_soldier.c",
@@ -429,7 +441,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "g_turret.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\game\\g_turret.c",
               "RelativeDocumentMoniker": "game\\g_turret.c",
@@ -442,7 +454,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "g_monster.c",
               "DocumentMoniker": "C:\\Users\\jdsek\\OneDrive\\Documents\\GitHub\\quake2-zombies\\ctf\\g_monster.c",
               "RelativeDocumentMoniker": "ctf\\g_monster.c",

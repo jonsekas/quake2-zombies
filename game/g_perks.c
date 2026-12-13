@@ -32,7 +32,8 @@ void SP_Juggernog(edict_t* self)
 	VectorSet(self->mins, -64, -64, 0);
 	VectorSet(self->maxs, 64, 64, 128);
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
-
+	self->s.effects |= EF_COLOR_SHELL;
+	self->s.renderfx |= RF_SHELL_RED;
 	gi.linkentity(self);
 }
 
@@ -48,12 +49,12 @@ void Cmd_SPJugg_f(edict_t* ent)
 
 	VectorCopy(ent->client->v_angle, angles);
 	angles[PITCH] = 0;
+	Jugg_Machine->s.angles[YAW] = angles[YAW] + 180;
 	AngleVectors(angles, dir, NULL, NULL);
 	VectorMA(ent->s.origin, 100, dir, Jugg_Machine->s.origin);
 	Jugg_Machine->s.origin[2] += ent->mins[2];
 	SP_Juggernog(Jugg_Machine);
-	gi.cprintf("machine: %s placed at %s\n", Jugg_Machine->classname, vtos(Jugg_Machine->s.origin));
-
+	gi.cprintf(ent, PRINT_HIGH, "machine: %s placed at %s facing %f\n", Jugg_Machine->classname, vtos(Jugg_Machine->s.origin), Jugg_Machine->s.angles[YAW]);
 
 }
 
@@ -65,7 +66,8 @@ void SP_PHD(edict_t* self)
 	VectorSet(self->mins, -64, -64, 0);
 	VectorSet(self->maxs, 64, 64, 128);
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
-
+	self->s.effects |= EF_COLOR_SHELL;
+	self->s.renderfx |= (RF_SHELL_RED | RF_SHELL_BLUE);
 	gi.linkentity(self);
 }
 
@@ -119,7 +121,8 @@ void SP_Doubletap(edict_t* self)
 	VectorSet(self->mins, -64, -64, 0);
 	VectorSet(self->maxs, 64, 64, 128);
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
-
+	self->s.effects |= EF_COLOR_SHELL;
+	self->s.renderfx |= RF_SHELL_DOUBLE;
 	gi.linkentity(self);
 }
 
@@ -168,7 +171,8 @@ void SP_Staminup(edict_t* self)
 	VectorSet(self->mins, -64, -64, 0);
 	VectorSet(self->maxs, 64, 64, 128);
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
-
+	self->s.effects |= EF_COLOR_SHELL;
+	self->s.renderfx |= (RF_SHELL_GREEN | RF_SHELL_RED);
 	gi.linkentity(self);
 }
 
@@ -217,7 +221,8 @@ void SP_Quickrevive(edict_t* self)
 	VectorSet(self->mins, -64, -64, 0);
 	VectorSet(self->maxs, 64, 64, 128);
 	self->s.modelindex = gi.modelindex("models/objects/satellite/tris.md2");
-
+	self->s.effects |= EF_COLOR_SHELL;
+	self->s.renderfx |= (RF_SHELL_GREEN | RF_SHELL_BLUE);
 	gi.linkentity(self);
 }
 
@@ -257,3 +262,4 @@ void quickrevive_use(edict_t* self, edict_t* other, edict_t* activator)
 	activator->client->pers.perks |= PERK_QUICKREVIVE;
 	gi.cprintf(activator, PRINT_HIGH, "You have purchased Quick Revive\n");
 }
+

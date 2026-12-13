@@ -26,6 +26,14 @@ typedef struct
 	void	(*spawn)(edict_t *ent);
 } spawn_t;
 
+typedef struct
+{
+	char* mapname;
+	char* classname;
+	vec3_t origin;
+	float yaw;
+
+} machines_t;
 
 void SP_item_health (edict_t *self);
 void SP_item_health_small (edict_t *self);
@@ -149,6 +157,7 @@ void SP_Juggernog(edict_t* self);
 void SP_PHD(edict_t* self);
 void SP_Doubletap(edict_t* self);
 void SP_Staminup(edict_t* self);
+void SP_Quickrevive(edict_t* self);
 
 
 spawn_t	spawns[] = {
@@ -271,6 +280,7 @@ spawn_t	spawns[] = {
 	{ "machine_phd", SP_PHD },
 	{ "machine_doubletap", SP_Doubletap },
 	{ "machine_staminup", SP_Staminup },
+	{ "machine_quickrevive", SP_Quickrevive },
 
 	{"turret_breach", SP_turret_breach},
 	{"turret_base", SP_turret_base},
@@ -628,6 +638,8 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 	G_FindTeams ();
 
 	PlayerTrail_Init ();
+
+	Spawn_Machines ();
 }
 
 

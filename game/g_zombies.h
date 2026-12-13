@@ -86,3 +86,7 @@ void SP_Quickrevive(edict_t* self);
 void Cmd_SPQuickrevive_f(edict_t* ent);
 
 void quickrevive_use(edict_t* self, edict_t* other, edict_t* activator);
+
+void ED_CallSpawn(edict_t* ent);
+
+void Spawn_Machines(void);

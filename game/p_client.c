@@ -624,11 +624,15 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.max_health		= 100;
 
 	client->pers.max_bullets	= 200;
-	client->pers.max_shells		= 100;
-	client->pers.max_rockets	= 50;
-	client->pers.max_grenades	= 50;
+	client->pers.max_ak_bullets = 228;
+	client->pers.max_shells		= 64;
+	client->pers.max_remington_shells = 128;
+	client->pers.max_rockets	= 20;
+	client->pers.max_grenades	= 10;
+	client->pers.max_wm_grenades = 48;
 	client->pers.max_cells		= 200;
 	client->pers.max_slugs		= 50;
+	client->pers.max_rays       = 128;
 
 	client->pers.connected = true;
 }

@@ -25,6 +25,7 @@ void		Use_Weapon (edict_t *ent, gitem_t *inv);
 void		Drop_Weapon (edict_t *ent, gitem_t *inv);
 
 void Weapon_Blaster (edict_t *ent);
+void Weapon_Raygun(edict_t* ent);
 void Weapon_Shotgun (edict_t *ent);
 void Weapon_SuperShotgun (edict_t *ent);
 void Weapon_Machinegun (edict_t *ent);
@@ -267,8 +268,10 @@ qboolean Pickup_Pack (edict_t *ent, edict_t *other)
 
 	if (other->client->pers.max_bullets < 300)
 		other->client->pers.max_bullets = 300;
-	if (other->client->pers.max_shells < 200)
-		other->client->pers.max_shells = 200;
+	if (other->client->pers.max_shells < 64)
+		other->client->pers.max_shells = 64;
+	if (other->client->pers.max_remington_shells < 128)
+		other->client->pers.max_remington_shells = 128;
 	if (other->client->pers.max_rockets < 100)
 		other->client->pers.max_rockets = 100;
 	if (other->client->pers.max_grenades < 100)
@@ -468,6 +471,14 @@ qboolean Add_Ammo (edict_t *ent, gitem_t *item, int count)
 		max = ent->client->pers.max_cells;
 	else if (item->tag == AMMO_SLUGS)
 		max = ent->client->pers.max_slugs;
+	else if (item->tag == AMMO_REMINGTON)
+		max = ent->client->pers.max_remington_shells;
+	else if (item->tag == AMMO_WARMACHINE)
+		max = ent->client->pers.max_wm_grenades;
+	else if (item->tag == AMMO_AK)
+		max = ent->client->pers.max_ak_bullets;
+	else if (item->tag == AMMO_RAYGUN)
+		max = ent->client->pers.max_rays;
 	else
 		return false;
 
@@ -1312,7 +1323,26 @@ always owned, never in the world
 		0,
 /* precache */ "weapons/blastf1a.wav misc/lasfly.wav"
 	},
-
+	{
+		"weapon_raygun",
+		Pickup_Weapon,
+		Use_Weapon,
+		NULL,
+		Weapon_Raygun,
+		"misc/w_pkup.wav",
+		NULL, 0,
+		"models/weapons/v_blast/tris.md2",
+		/* icon */		"w_blaster",
+		/* pickup */	"Raygun",
+				0,
+				1,
+				"Rays",
+				IT_WEAPON | IT_STAY_COOP,
+				WEAP_BLASTER,
+				NULL,
+				0,
+				/* precache */ "weapons/blastf1a.wav misc/lasfly.wav"
+	},
 /*QUAKED weapon_shotgun (.3 .3 1) (-16 -16 -16) (16 16 16)
 */
 	{
@@ -1328,7 +1358,7 @@ always owned, never in the world
 /* pickup */	"Shotgun",
 		0,
 		1,
-		"Shells",
+		"Remington Shells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_SHOTGUN,
 		NULL,
@@ -1350,7 +1380,7 @@ always owned, never in the world
 /* icon */		"w_sshotgun",
 /* pickup */	"Super Shotgun",
 		0,
-		2,
+		1,
 		"Shells",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_SUPERSHOTGUN,
@@ -1443,7 +1473,7 @@ always owned, never in the world
 /* pickup */	"Grenade Launcher",
 		0,
 		1,
-		"Grenades",
+		"War Machine Grenades",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_GRENADELAUNCHER,
 		NULL,
@@ -1489,7 +1519,7 @@ always owned, never in the world
 /* pickup */	"HyperBlaster",
 		0,
 		1,
-		"Cells",
+		"AK Bullets",
 		IT_WEAPON|IT_STAY_COOP,
 		WEAP_HYPERBLASTER,
 		NULL,
@@ -1569,6 +1599,47 @@ always owned, never in the world
 		AMMO_SHELLS,
 /* precache */ ""
 	},
+	{
+		"ammo_remington_shells",
+		Pickup_Ammo,
+		NULL,
+		Drop_Ammo,
+		NULL,
+		"misc/am_pkup.wav",
+		"models/items/ammo/shells/medium/tris.md2", 0,
+		NULL,
+		/* icon */		"a_shells",
+		/* pickup */	"Remington Shells",
+		/* width */		3,
+				10,
+				NULL,
+				IT_AMMO,
+				0,
+				NULL,
+				AMMO_REMINGTON,
+				/* precache */ ""
+	},
+	{
+		"ammo_wm_grenades",
+		Pickup_Ammo,
+		NULL,
+		Drop_Ammo,
+		NULL,
+		"misc/am_pkup.wav",
+		"models/items/ammo/grenades/medium/tris.md2", 0,
+		NULL,
+		/* icon */		"a_grenades",
+		/* pickup */	"War Machine Grenades",
+		/* width */		3,
+				10,
+				NULL,
+				IT_AMMO,
+				0,
+				NULL,
+				AMMO_WARMACHINE,
+				/* precache */ ""
+	},
+
 
 /*QUAKED ammo_bullets (.3 .3 1) (-16 -16 -16) (16 16 16)
 */
@@ -1591,6 +1662,46 @@ always owned, never in the world
 		NULL,
 		AMMO_BULLETS,
 /* precache */ ""
+	},
+	{
+		"ammo_ak_bullets",
+		Pickup_Ammo,
+		NULL,
+		Drop_Ammo,
+		NULL,
+		"misc/am_pkup.wav",
+		"models/items/ammo/bullets/medium/tris.md2", 0,
+		NULL,
+		/* icon */		"a_bullets",
+		/* pickup */	"AK Bullets",
+		/* width */		3,
+				50,
+				NULL,
+				IT_AMMO,
+				0,
+				NULL,
+				AMMO_AK,
+				/* precache */ ""
+	},
+	{
+		"ammo_rays",
+		Pickup_Ammo,
+		NULL,
+		Drop_Ammo,
+		NULL,
+		"misc/am_pkup.wav",
+		"models/items/ammo/bullets/medium/tris.md2", 0,
+		NULL,
+		/* icon */		"a_bullets",
+		/* pickup */	"Rays",
+		/* width */		3,
+				50,
+				NULL,
+				IT_AMMO,
+				0,
+				NULL,
+				AMMO_RAYGUN,
+				/* precache */ ""
 	},
 
 /*QUAKED ammo_cells (.3 .3 1) (-16 -16 -16) (16 16 16)

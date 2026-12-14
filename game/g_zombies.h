@@ -23,6 +23,13 @@
 #define DEATH_MACHINE_MIN_BULLETS 3
 #define STAMINUP_GRAV_MULT 0.3
 #define QUICK_REVIVE_INVINCIBLE_TIME 50
+#define AK_H_SPREAD 200
+#define AK_V_SPREAD 400
+#define AK_READY 22
+#define PISTOL_H_SPREAD 50
+#define PISTOL_V_SPREAD 100
+#define THUNDERGUN_RANGE 300
+#define THUNDERGUN_CONE 0.87
 
 
 #define PERK_JUGG 1
@@ -30,6 +37,10 @@
 #define PERK_DOUBLETAP 4
 #define PERK_STAMINUP 8
 #define PERK_QUICKREVIVE 16
+
+#define QUICK_SHOT 17
+#define PUMP_FASTER 13
+#define WM_FASTER 14
 
 void Cmd_PAP_f(edict_t* ent);
 

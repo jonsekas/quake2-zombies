@@ -389,6 +389,103 @@ void fire_blaster (edict_t *self, vec3_t start, vec3_t dir, int damage, int spee
 	}
 }	
 
+/*
+=================
+fire_raygun
+
+Fires a raygun.  Used by the raygun.
+=================
+*/
+void raygun_touch(edict_t* self, edict_t* other, cplane_t* plane, csurface_t* surf)
+{
+	int		mod;
+
+	if (other == self->owner)
+		return;
+
+	if (surf && (surf->flags & SURF_SKY))
+	{
+		G_FreeEdict(self);
+		return;
+	}
+
+	if (self->owner->client)
+		PlayerNoise(self->owner, self->s.origin, PNOISE_IMPACT);
+
+	if (other->takedamage)
+	{
+		if (self->spawnflags & 1)
+			mod = MOD_HYPERBLASTER;
+		else
+			mod = MOD_BLASTER;
+		T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
+	}
+	else
+	{
+		gi.WriteByte(svc_temp_entity);
+		gi.WriteByte(TE_BLASTER);
+		gi.WritePosition(self->s.origin);
+		if (!plane)
+			gi.WriteDir(vec3_origin);
+		else
+			gi.WriteDir(plane->normal);
+		gi.multicast(self->s.origin, MULTICAST_PVS);
+	}
+
+	T_RadiusDamage(self, self->owner, self->radius_dmg, other, self->dmg_radius, MOD_R_SPLASH);
+
+	G_FreeEdict(self);
+}
+
+void fire_raygun(edict_t* self, vec3_t start, vec3_t dir, int damage, int speed, int effect, float damage_radius, int radius_damage, qboolean hyper)
+{
+	edict_t* bolt;
+	trace_t	tr;
+
+	VectorNormalize(dir);
+
+	bolt = G_Spawn();
+	bolt->svflags = SVF_DEADMONSTER;
+	// yes, I know it looks weird that projectiles are deadmonsters
+	// what this means is that when prediction is used against the object
+	// (blaster/hyperblaster shots), the player won't be solid clipped against
+	// the object.  Right now trying to run into a firing hyperblaster
+	// is very jerky since you are predicted 'against' the shots.
+	VectorCopy(start, bolt->s.origin);
+	VectorCopy(start, bolt->s.old_origin);
+	vectoangles(dir, bolt->s.angles);
+	VectorScale(dir, speed, bolt->velocity);
+	bolt->movetype = MOVETYPE_FLYMISSILE;
+	bolt->clipmask = MASK_SHOT;
+	bolt->solid = SOLID_BBOX;
+	bolt->s.effects |= EF_BFG | EF_ANIM_ALLFAST;
+	VectorClear(bolt->mins);
+	VectorClear(bolt->maxs);
+	bolt->s.modelindex = gi.modelindex("sprites/s_bfg1.sp2");
+	bolt->s.sound = gi.soundindex("misc/lasfly.wav");
+	bolt->owner = self;
+	bolt->touch = raygun_touch;
+	bolt->nextthink = level.time + 2;
+	bolt->think = G_FreeEdict;
+	bolt->dmg = damage;
+	bolt->radius_dmg = radius_damage;
+	bolt->dmg_radius = damage_radius;
+	bolt->classname = "bolt";
+	if (hyper)
+		bolt->spawnflags = 1;
+	gi.linkentity(bolt);
+
+	if (self->client)
+		check_dodge(self, bolt->s.origin, dir, speed);
+
+	tr = gi.trace(self->s.origin, NULL, NULL, bolt->s.origin, bolt, MASK_SHOT);
+	if (tr.fraction < 1.0)
+	{
+		VectorMA(bolt->s.origin, -10, dir, bolt->s.origin);
+		bolt->touch(bolt, tr.ent, NULL, NULL);
+	}
+}
+
 
 /*
 =================
@@ -617,28 +714,6 @@ void rocket_touch (edict_t *ent, edict_t *other, cplane_t *plane, csurface_t *su
 	G_FreeEdict (ent);
 }
 
-void Rocket_Loop(edict_t* self)
-{
-	vec3_t forward;
-	float speed;
-
-	if (level.time >= self->delay) {
-		G_FreeEdict(self);
-		return;
-	}
-
-	speed = VectorLength(self->velocity);
-
-	self->s.angles[YAW] += 36;
-
-	AngleVectors(self->s.angles, forward, NULL, NULL);
-
-	VectorScale(forward, speed, self->velocity);
-
-	self->nextthink = level.time + FRAMETIME;
- 
-}
-
 void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius, int radius_damage)
 {
 	edict_t	*rocket;
@@ -657,9 +732,8 @@ void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed
 	rocket->s.modelindex = gi.modelindex ("models/objects/rocket/tris.md2");
 	rocket->owner = self;
 	rocket->touch = rocket_touch;
-	rocket->delay = level.time + 8000 / speed;
-	rocket->nextthink = level.time + FRAMETIME;
-	rocket->think = Rocket_Loop;
+	rocket->nextthink = level.time + 8000/speed;
+	rocket->think = G_FreeEdict;
 	rocket->dmg = damage;
 	rocket->radius_dmg = radius_damage;
 	rocket->dmg_radius = damage_radius;
@@ -735,6 +809,46 @@ void fire_rail (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick
 		PlayerNoise(self, tr.endpos, PNOISE_IMPACT);
 }
 
+void fire_thundergun(edict_t* self, vec3_t start, vec3_t aimdir, int damage, int kick)
+{
+	edict_t* ent;
+	vec3_t	point;
+	vec3_t	dir;
+
+	float dot;
+	
+	ent = NULL;
+	while ((ent = findradius(ent, self->s.origin, THUNDERGUN_RANGE)) != NULL)
+	{
+		if (ent == self)
+		{
+			continue;
+		}
+		if (!ent->takedamage)
+		{
+			continue;
+		}
+		if (!(ent->svflags & SVF_MONSTER))
+		{
+			continue;
+		}
+		if (ent->health <= 0)
+		{
+			continue;
+		}
+		VectorMA(ent->absmin, 0.5, ent->size, point);
+		VectorSubtract(point, start, dir);
+		VectorNormalize(dir);
+		dot = DotProduct(dir, aimdir);
+		if (dot < THUNDERGUN_CONE)
+			continue;
+		if (!CanDamage(ent, self))
+			continue;
+		dir[4];
+		T_Damage(ent, self, self, dir, point, vec3_origin, ent->health, kick, DAMAGE_RADIUS, MOD_RAILGUN);
+		gi.cprintf(self, PRINT_HIGH, "%s at angle %f\n", ent->classname, dot);
+	}
+}
 
 /*
 =================

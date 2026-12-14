@@ -103,7 +103,11 @@ typedef enum
 	AMMO_ROCKETS,
 	AMMO_GRENADES,
 	AMMO_CELLS,
-	AMMO_SLUGS
+	AMMO_SLUGS,
+	AMMO_REMINGTON,
+	AMMO_WARMACHINE,
+	AMMO_AK,
+	AMMO_RAYGUN
 } ammo_t;
 
 
@@ -729,10 +733,12 @@ qboolean fire_hit (edict_t *self, vec3_t aim, int damage, int kick);
 void fire_bullet (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick, int hspread, int vspread, int mod);
 void fire_shotgun (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick, int hspread, int vspread, int count, int mod);
 void fire_blaster (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int speed, int effect, qboolean hyper);
+void fire_raygun(edict_t* self, vec3_t start, vec3_t dir, int damage, int speed, int effect, float damage_radius, int radius_damage, qboolean hyper);
 void fire_grenade (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int speed, float timer, float damage_radius);
 void fire_grenade2 (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int speed, float timer, float damage_radius, qboolean held);
 void fire_rocket (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius, int radius_damage);
 void fire_rail (edict_t *self, vec3_t start, vec3_t aimdir, int damage, int kick);
+void fire_thundergun (edict_t* self, vec3_t start, vec3_t aimdir, int damage, int kick);
 void fire_bfg (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius);
 
 //
@@ -848,8 +854,12 @@ typedef struct
 	// ammo capacities
 	int			max_bullets;
 	int			max_shells;
+	int			max_remington_shells;
+	int			max_rays;
 	int			max_rockets;
 	int			max_grenades;
+	int			max_wm_grenades;
+	int			max_ak_bullets;
 	int			max_cells;
 	int			max_slugs;
 	int			perks;
@@ -949,6 +959,7 @@ struct gclient_s
 	float		deathmachine_framenum;
 	gitem_t		*deathmachine_old_weapon;
 	qboolean	deathmachine_gave_chaingun;
+	qboolean	olympia_barrel_ready;
 	float		invincible_framenum;
 	float		breather_framenum;
 	float		enviro_framenum;

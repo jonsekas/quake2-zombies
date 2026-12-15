@@ -1051,3 +1051,110 @@ void fire_bfg (edict_t *self, vec3_t start, vec3_t dir, int damage, int speed, f
 
 	gi.linkentity (bfg);
 }
+
+void vortex_think(edict_t* self)
+{
+	edict_t* ent;
+	vec3_t	point;
+	vec3_t	dir;
+
+	float distance; 
+
+	if (level.time >= self->timestamp)
+	{
+		G_FreeEdict(self);
+		return;
+	}
+	ent = NULL;
+	while ((ent = findradius(ent, self->s.origin, APOTHICON_VORTEX_RANGE)) != NULL)
+	{
+		if (!ent->takedamage)
+		{
+			continue;
+		}
+		if (!(ent->svflags & SVF_MONSTER))
+		{
+			continue;
+		}
+		if (ent->health <= 0)
+		{
+			continue;
+		}
+		if (!CanDamage(ent, self))
+		{
+			continue;
+		}
+		VectorMA(ent->absmin, 0.5, ent->size, point);
+		VectorSubtract(self->s.origin, point, dir);
+		distance = VectorNormalize(dir);
+		VectorScale(dir, APOTHICON_PULL_VELOCITY, ent->velocity);
+		if (distance < APOTHICON_VORTEX_KILL_RADIUS)
+		{
+			T_Damage(ent, self, self->owner, dir, point, vec3_origin, (ent->health - ent->gib_health), 0, DAMAGE_ENERGY, MOD_BFG_LASER);
+		}
+	}
+	
+	self->nextthink = level.time + FRAMETIME;
+}
+
+void apothiconservant_touch(edict_t* self, edict_t* other, cplane_t* plane, csurface_t* surf)
+{
+
+	if (other == self->owner)
+		return;
+
+	if (surf && (surf->flags & SURF_SKY))
+	{
+		G_FreeEdict(self);
+		return;
+	}
+
+	if (self->owner->client)
+		PlayerNoise(self->owner, self->s.origin, PNOISE_IMPACT);
+
+
+	gi.sound(self, CHAN_VOICE, gi.soundindex("weapons/bfg__x1b.wav"), 1, ATTN_NORM, 0);
+	self->solid = SOLID_NOT; 
+	self->touch = NULL;
+	VectorMA(self->s.origin, -1 * FRAMETIME, self->velocity, self->s.origin);
+	VectorClear(self->velocity);
+	self->s.sound = 0;
+	self->timestamp = level.time + APOTHICON_SERVANT_LIFETIME;
+	self->think = vortex_think;
+	self->nextthink = level.time + FRAMETIME;
+	self->enemy = other;
+
+	gi.WriteByte(svc_temp_entity);
+	gi.WriteByte(TE_BFG_BIGEXPLOSION);
+	gi.WritePosition(self->s.origin);
+	gi.multicast(self->s.origin, MULTICAST_PVS);
+}
+
+void fire_apothiconservant(edict_t* self, vec3_t start, vec3_t dir, int damage, int speed, float damage_radius)
+{
+	edict_t* bfg;
+
+	bfg = G_Spawn();
+	VectorCopy(start, bfg->s.origin);
+	VectorCopy(dir, bfg->movedir);
+	vectoangles(dir, bfg->s.angles);
+	VectorScale(dir, speed, bfg->velocity);
+	bfg->movetype = MOVETYPE_FLYMISSILE;
+	bfg->clipmask = MASK_SHOT;
+	bfg->solid = SOLID_BBOX;
+	bfg->s.effects |= EF_BFG | EF_ANIM_ALLFAST;
+	VectorClear(bfg->mins);
+	VectorClear(bfg->maxs);
+	bfg->s.modelindex = gi.modelindex("sprites/s_bfg1.sp2");
+	bfg->owner = self;
+	bfg->touch = apothiconservant_touch;
+	bfg->nextthink = level.time + 8000 / speed;
+	bfg->think = G_FreeEdict;
+	bfg->classname = "bfg blast";
+	bfg->s.sound = gi.soundindex("weapons/bfg__l1a.wav");
+
+	if (self->client)
+		check_dodge(self, bfg->s.origin, dir, speed);
+
+	gi.linkentity(bfg);
+}

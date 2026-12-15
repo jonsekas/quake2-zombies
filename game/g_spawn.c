@@ -640,6 +640,8 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 	PlayerTrail_Init ();
 
 	Spawn_Machines ();
+
+	SetPrompts	();
 }
 
 
@@ -724,6 +726,13 @@ char *single_statusbar =
 "	xv	148 "
 "	pic	11 "
 "endif "
+
+// mysterybox
+"if 18 "
+"	xv	68 "
+"	yv	160 "
+"	stat_string 18 "
+"endif "
 ;
 
 char *dm_statusbar =
@@ -803,6 +812,7 @@ char *dm_statusbar =
   "xv 64 "
   "stat_string 16 "
 "endif "
+
 ;
 
 

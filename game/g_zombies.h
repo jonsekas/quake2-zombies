@@ -30,6 +30,12 @@
 #define PISTOL_V_SPREAD 100
 #define THUNDERGUN_RANGE 300
 #define THUNDERGUN_CONE 0.87
+#define APOTHICON_SERVANT_LIFETIME 5
+#define APOTHICON_VORTEX_RANGE 200
+#define APOTHICON_PULL_VELOCITY 450
+#define APOTHICON_VORTEX_KILL_RADIUS 55
+#define GUN_LIMIT 2
+#define MYSTERYBOX_LIFTIME 30
 
 
 #define PERK_JUGG 1
@@ -41,6 +47,8 @@
 #define QUICK_SHOT 17
 #define PUMP_FASTER 13
 #define WM_FASTER 14
+
+#define STAT_PROMPT 18
 
 void Cmd_PAP_f(edict_t* ent);
 
@@ -101,3 +109,13 @@ void quickrevive_use(edict_t* self, edict_t* other, edict_t* activator);
 void ED_CallSpawn(edict_t* ent);
 
 void Spawn_Machines(void);
+
+void MysteryBox_Use(edict_t* self, edict_t* other, edict_t* activator);
+
+void Drop_MysteryBox(edict_t* from);
+
+void SetPrompts(void);
+
+edict_t* Find_Machine(edict_t* ent);
+
+int Machine_Prompt(edict_t* machine);

@@ -116,11 +116,39 @@ void PlayerNoise(edict_t *who, vec3_t where, int type)
 	gi.linkentity (noise);
 }
 
+int Weapon_Counter(edict_t* self)
+{
+	int gun_count = 0;
+
+	int		i;
+	gitem_t* it;
+
+	it = itemlist;
+	for (i = 0; i < game.num_items; i++, it++)
+	{
+		if (!(it->flags & IT_WEAPON))
+			continue;
+		if (it->weapmodel == WEAP_GRENADES)
+			continue;
+		if (it->weapmodel == WEAP_CHAINGUN)
+			continue;
+		if (self->client->pers.inventory[i] == 0)
+			continue;
+		gun_count++;
+
+	}
+	return gun_count;
+
+}
+
 
 qboolean Pickup_Weapon (edict_t *ent, edict_t *other)
 {
 	int			index;
 	gitem_t		*ammo;
+	gitem_t		*oldweapon;
+
+	gi.cprintf(other, PRINT_HIGH, "Guns: %i\n", Weapon_Counter(other));
 
 	index = ITEM_INDEX(ent->item);
 
@@ -129,6 +157,22 @@ qboolean Pickup_Weapon (edict_t *ent, edict_t *other)
 	{
 		if (!(ent->spawnflags & (DROPPED_ITEM | DROPPED_PLAYER_ITEM) ) )
 			return false;	// leave the weapon for others to pickup
+	}
+
+	if (other->client->pers.inventory[index] == 0 && Weapon_Counter(other) >= GUN_LIMIT)
+	{
+		oldweapon = other->client->pers.weapon;
+		if (oldweapon->weapmodel == WEAP_GRENADES || oldweapon->weapmodel == WEAP_CHAINGUN)
+			return false;
+		if (oldweapon->ammo)
+		{
+			ammo = FindItem(oldweapon->ammo);
+			other->client->pers.inventory[ITEM_INDEX(ammo)] = 0;
+		}
+		other->client->pers.inventory[ITEM_INDEX(oldweapon)] = 0;
+		other->client->newweapon = ent->item;
+
+
 	}
 
 	other->client->pers.inventory[index]++;
@@ -1514,27 +1558,11 @@ void weapon_bfg_fire (edict_t *ent)
 	else
 		damage = 500;
 
-	if (ent->client->ps.gunframe == 9)
-	{
-		// send muzzle flash
-		gi.WriteByte (svc_muzzleflash);
-		gi.WriteShort (ent-g_edicts);
-		gi.WriteByte (MZ_BFG | is_silenced);
-		gi.multicast (ent->s.origin, MULTICAST_PVS);
 
-		ent->client->ps.gunframe++;
-
-		PlayerNoise(ent, ent->s.origin, PNOISE_WEAPON);
-		return;
-	}
-
-	// cells can go down during windup (from power armor hits), so
-	// check again and abort firing if we don't have enough now
-	if (ent->client->pers.inventory[ent->client->ammo_index] < 50)
-	{
-		ent->client->ps.gunframe++;
-		return;
-	}
+	gi.WriteByte (svc_muzzleflash);
+	gi.WriteShort (ent-g_edicts);
+	gi.WriteByte (MZ_BFG | is_silenced);
+	gi.multicast (ent->s.origin, MULTICAST_PVS);
 
 	if (is_quad)
 		damage *= 4;
@@ -1554,20 +1582,20 @@ void weapon_bfg_fire (edict_t *ent)
 
 	VectorSet(offset, 8, 8, ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
-	fire_bfg (ent, start, forward, damage, 400, damage_radius);
+	fire_apothiconservant (ent, start, forward, damage, 400, damage_radius);
 
 	ent->client->ps.gunframe++;
 
 	PlayerNoise(ent, start, PNOISE_WEAPON);
 
 	if (! ( (int)dmflags->value & DF_INFINITE_AMMO ) )
-		ent->client->pers.inventory[ent->client->ammo_index] -= 50;
+		ent->client->pers.inventory[ent->client->ammo_index] -= 1;
 }
 
 void Weapon_BFG (edict_t *ent)
 {
 	static int	pause_frames[]	= {39, 45, 50, 55, 0};
-	static int	fire_frames[]	= {9, 17, 0};
+	static int	fire_frames[]	= {9, 0};
 
 	Weapon_Generic (ent, 8, 32, 55, 58, pause_frames, fire_frames, weapon_bfg_fire);
 }

@@ -382,6 +382,7 @@ void G_SetStats (edict_t *ent)
 	gitem_t		*item;
 	int			index, cells;
 	int			power_armor_type;
+	edict_t		*machine;
 
 	//
 	// health
@@ -538,6 +539,9 @@ void G_SetStats (edict_t *ent)
 		ent->client->ps.stats[STAT_HELPICON] = 0;
 
 	ent->client->ps.stats[STAT_SPECTATOR] = 0;
+	machine = Find_Machine(ent);
+	ent->client->ps.stats[STAT_PROMPT] = Machine_Prompt(machine);
+
 }
 
 /*

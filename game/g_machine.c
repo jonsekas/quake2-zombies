@@ -1,6 +1,6 @@
 #include "g_local.h"
 
-void Cmd_Buy(edict_t* ent)
+edict_t* Find_Machine(edict_t* ent)
 {
 	edict_t* nearby = NULL;
 
@@ -10,10 +10,18 @@ void Cmd_Buy(edict_t* ent)
 			continue;
 		if (!nearby->use)
 			continue;
-		nearby->use(nearby, ent, ent);
-		return;
-
+		return nearby;
 	}
+	return NULL;
+
+}
+
+void Cmd_Buy(edict_t* ent)
+{
+	edict_t* machine;
+	machine = Find_Machine(ent);
+	if (machine)
+		machine->use(machine, ent, ent);
 
 }
 
@@ -55,3 +63,49 @@ void Spawn_Machines(void)
 	}
 }
 
+typedef struct
+{
+	char* classname;
+	char* text;
+	int cost;
+}prompt_t;
+
+prompt_t prompts[] =
+{
+	{ "machine_quickrevive",  "Press E for Quick Revive [%i]", QUICKREVIVE_COST },
+	{ "machine_jugg",  "Press E for Juggernog [%i]", JUGG_COST },
+	{ "machine_phd",  "Press E for PHD Flopper [%i]", PHD_COST },
+	{ "machine_staminup",  "Press E for Stamin-Up [%i]", STAMINUP_COST },
+	{ "machine_doubletap",  "Press E for Doubletap [%i]", DOUBLETAP_COST },
+	{ "machine_pack",  "Press E for Pack-A-Punch [%i]", PAP_COST },
+	{ "machine_mysterybox",  "Press E for Mystery Box", 0 },
+
+	{ NULL, NULL, 0 }
+
+};
+
+int Machine_Prompt(edict_t *machine)
+{
+	int slot = 0;
+	 
+	if (machine == NULL)
+		return 0;
+	for (slot = 0; prompts[slot].classname; slot++)
+	{
+		if (Q_stricmp(prompts[slot].classname, machine->classname) == 0)
+		{
+			return CS_GENERAL + slot;
+		}
+	}
+	return 0;
+}
+
+void SetPrompts(void)
+{
+	int i;
+	for (i = 0; prompts[i].classname; i++)
+	{
+		gi.configstring(CS_GENERAL + i, va(prompts[i].text, prompts[i].cost));
+	}
+
+}

@@ -174,6 +174,9 @@ void InitGame (void)
 	maxclients = gi.cvar ("maxclients", "4", CVAR_SERVERINFO | CVAR_LATCH);
 	maxspectators = gi.cvar ("maxspectators", "4", CVAR_SERVERINFO);
 	deathmatch = gi.cvar ("deathmatch", "0", CVAR_LATCH);
+	zombie_mindist = gi.cvar("zombie_mindist", "256", 0);
+	zombie_maxdist = gi.cvar("zombie_maxdist", "1024", 0);
+	zombie_maxheight = gi.cvar("zombie_maxheight", "96", 0);
 	coop = gi.cvar ("coop", "0", CVAR_LATCH);
 	skill = gi.cvar ("skill", "1", CVAR_LATCH);
 	maxentities = gi.cvar ("maxentities", "1024", CVAR_LATCH);

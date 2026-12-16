@@ -294,6 +294,42 @@ void Cmd_Score_f (edict_t *ent)
 	DeathmatchScoreboard (ent);
 }
 
+void Send_Layout(edict_t* ent, char* layout)
+{
+	gi.WriteByte(svc_layout);
+	gi.WriteString(layout);
+	gi.unicast(ent, true);
+}
+
+void Show_Intro(edict_t* ent)
+{
+	ent->client->showhelp = true;
+	ent->client->screen = SCREEN_INTRO;
+	Send_Layout(ent, 
+		"xv 0 yv 100 cstring \"Quake 2: Zombies\" "
+		"xv 0 yv 120 cstring2 \"Welcome to Zombies Press F1 to Open the Help Menu\" "
+		"xv 0 yv 140 cstring2 \"Press Esc to exit onscreen menus!\" ");
+}
+
+void Show_Help(edict_t* ent)
+{
+	ent->client->showhelp = true;
+	ent->client->screen = SCREEN_HELP;
+	Send_Layout(ent,
+		"xv 0 yv 0 cstring2 \"Quake 2: Zombies Help Menu\" "
+		"xv 0 yv 16 cstring2 \"CONTROLS\" "
+		"xv 0 yv 24 cstring \"e: Buy perks, use box, Pack-A-Punch\n F1: Help Esc: Close Menus\" "
+		"xv 0 yv 48 cstring2 \"PERKS\" "
+		"xv 0 yv 56 cstring \"Juggernog: More HP\n Quick Revive: An extra life\n Double Tap: Faster fire, more damage\n Stamin-Up: Higher Jumps\n PHD Flopper: No blast or fall damage\" "
+		"xv 0 yv 104 cstring2 \"POWERUPS\" "
+		"xv 0 yv 112 cstring \"Insta-Kill: One hit kills\nDouble Points: 2x Points\nMax Ammo: Full ammo in both weapons\nNuke: Kills every zombie\nDeath Machine: infinite ammo chaingun\" "
+		"xv 0 yv 160 cstring2 \"MYSTERY BOX\" "
+		"xv 0 yv 168 cstring \"Zombies drop it. Press E to pickup\nFor a random gun. 2 Gun Limit\" "
+		"xv 0 yv 192 cstring2 \"PACK-A-PUNCH\" "
+		"xv 0 yv 200 cstring \"Press E at the machine to upgrade\" "
+		"xv 0 yv 216 cstring2 \"ROUNDS\" "
+		"xv 0 yv 224 cstring \"Zombies get stronger every round\nDeath means it is Game Over\" " );
+}
 
 /*
 ==================
@@ -358,17 +394,72 @@ void Cmd_Help_f (edict_t *ent)
 	ent->client->showinventory = false;
 	ent->client->showscores = false;
 
-	if (ent->client->showhelp && (ent->client->pers.game_helpchanged == game.helpchanged))
+	if (ent->client->showhelp && ent->client->screen == SCREEN_HELP)
 	{
 		ent->client->showhelp = false;
 		return;
 	}
 
-	ent->client->showhelp = true;
-	ent->client->pers.helpchanged = 0;
-	HelpComputer (ent);
+	Show_Help (ent);
 }
 
+typedef struct
+{
+	char* classname;
+	char* gun;
+	char* packed_gun;
+} packedt_t;
+
+packedt_t Packed[] =
+{
+	{"weapon_blaster", "1911", "Mustang no Sally"},
+	{"weapon_raygun", "Porter's Ray Gun", "Porter's MKII Ray Gun"},
+	{"weapon_shotgun", "Remington 870 MCS", "R870 Mechanical Cranium Splitter"},
+	{"weapon_supershotgun", "Olympia", "Hades"},
+	{"weapon_machinegun", "M60", "Slow Burn"},
+	{ "weapon_chaingun", "Death Machine", "Death Machine"},
+	{"weapon_grenadelauncher", "War Machine", "Dystophic Demolisher"},
+	{"weapon_rocketlauncher", "RPG", "Rocket Propelled Grievance"},
+	{"weapon_hyperblaster", "AK-47", "Reznov's Revenge"},
+	{"weapon_railgun", "Thundergun", "Zeus Cannon"},
+	{"weapon_bfg", "Apothicon Servant", "Arbgwaoth"},
+	{NULL, NULL, NULL}
+};
+
+void SetGunNames(void)
+{
+	int i;
+	for (i = 0; Packed[i].classname; i++)
+	{
+		gi.configstring(GUN_NAME_SLOT + i, Packed[i].gun);
+		gi.configstring(PACKED_NAME_SLOT + i, Packed[i].packed_gun);
+	}
+
+}
+
+int Gun_Prompt(edict_t* ent)
+{
+	int i = 0;
+	gitem_t* weapon;
+
+	weapon = ent->client->pers.weapon;
+	if (weapon == NULL)
+		return 0;
+	for (i = 0; Packed[i].classname; i++)
+	{
+		if (Q_stricmp(Packed[i].classname, weapon->classname) == 0)
+		{
+			if (ent->client->pers.papped[ITEM_INDEX(weapon)])
+			{
+				return PACKED_NAME_SLOT + i;
+			}
+			return GUN_NAME_SLOT + i;
+
+		}
+	}
+	return 0;
+	
+}
 
 //=======================================================================
 
@@ -541,6 +632,36 @@ void G_SetStats (edict_t *ent)
 	ent->client->ps.stats[STAT_SPECTATOR] = 0;
 	machine = Find_Machine(ent);
 	ent->client->ps.stats[STAT_PROMPT] = Machine_Prompt(machine);
+	ent->client->ps.stats[STAT_ROUND] = level.cur_round;
+	ent->client->ps.stats[STAT_POINTS] = ent->client->resp.points;
+	ent->client->ps.stats[STAT_GUN_NAME] = Gun_Prompt(ent);
+
+	if (ent->client->pers.perks & PERK_JUGG)
+		ent->client->ps.stats[STAT_PERK_JUGG] = gi.imageindex("i_combatarmor");
+	else
+		ent->client->ps.stats[STAT_PERK_JUGG] = 0;
+
+	if (ent->client->pers.perks & PERK_QUICKREVIVE)
+		ent->client->ps.stats[STAT_PERK_QUICK] = gi.imageindex("i_health");
+	else
+		ent->client->ps.stats[STAT_PERK_QUICK] = 0;
+
+	if (ent->client->pers.perks & PERK_DOUBLETAP)
+		ent->client->ps.stats[STAT_PERK_DT] = gi.imageindex("p_quad");
+	else
+		ent->client->ps.stats[STAT_PERK_DT] = 0;
+
+	if (ent->client->pers.perks & PERK_STAMINUP)
+		ent->client->ps.stats[STAT_PERK_ST] = gi.imageindex("p_adrenaline");
+	else
+		ent->client->ps.stats[STAT_PERK_ST] = 0;
+
+	if (ent->client->pers.perks & PERK_PHD)
+		ent->client->ps.stats[STAT_PERK_PHD] = gi.imageindex("p_envirosuit");
+	else
+		ent->client->ps.stats[STAT_PERK_PHD] = 0;
+
+
 
 }
 

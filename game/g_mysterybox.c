@@ -63,3 +63,12 @@ void Drop_MysteryBox(edict_t* from)
 	dropped->think = G_FreeEdict;
 	dropped->nextthink = level.time + MYSTERYBOX_LIFTIME;
 }
+
+qboolean Roll_MysteryBox(edict_t* targ)
+{
+	if (random() > MYSTERY_BOX_CHANCE)
+		return false;
+	Drop_MysteryBox(targ);
+	return true;
+
+}

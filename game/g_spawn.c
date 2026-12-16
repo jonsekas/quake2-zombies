@@ -641,7 +641,11 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 
 	Spawn_Machines ();
 
+	level.break_end = level.time + BREAK_TIME_ROUND_ONE;
+
 	SetPrompts	();
+
+	SetGunNames	();
 }
 
 
@@ -687,14 +691,6 @@ char *single_statusbar =
 "	pic 2 "
 "endif "
 
-// armor
-"if 4 "
-"	xv	200 "
-"	rnum "
-"	xv	250 "
-"	pic 4 "
-"endif "
-
 // selected item
 "if 6 "
 "	xv	296 "
@@ -733,7 +729,63 @@ char *single_statusbar =
 "	yv	160 "
 "	stat_string 18 "
 "endif "
+
+// Rounds
+"if 19 "
+" xl 8 "
+" yb -84 "
+" string ROUND "
+" yb -72 "
+" num 2 19 "
+"endif "
+
+// Points
+"if 20 "
+" xl 8 "
+" yb -112 "
+" num 5 20 "
+"endif "
+
+// Gun Names
+"if 21 "
+" xl 8 "
+" yb -44 "
+" stat_string 21 "
+"endif "
+
+// Perks
+"if 22 "
+" xl 8 "
+" yb -32 "
+" pic 22 " 
+"endif "
+
+"if 23 "
+" xl 36 "
+" yb -32 "
+" pic 23 "
+"endif "
+
+"if 24 "
+" xl 64 "
+" yb -32 "
+" pic 24 "
+"endif "
+
+"if 25 "
+" xl 92 "
+" yb -32 "
+" pic 25 "
+"endif "
+
+"if 26 "
+" xl 120 "
+" yb -32 "
+" pic 26 "
+"endif "
 ;
+
+
 
 char *dm_statusbar =
 "yb	-24 "

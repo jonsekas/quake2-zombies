@@ -108,7 +108,10 @@ void Killed (edict_t *targ, edict_t *inflictor, edict_t *attacker, int damage, v
 				attacker->client->resp.score++;
 			if (attacker->client)
 			{
-				Drop_Powerup(targ);
+				if (!Roll_MysteryBox(targ))
+				{
+					Drop_Powerup(targ);
+				}
 				if (was_headshot)
 				{
 					AddPoints(attacker, POINTS_KILL_HEADSHOT);

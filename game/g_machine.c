@@ -38,7 +38,7 @@ machines_t machines[] = {
 	{ "q2dm1", "machine_quickrevive", {1375,916, 448}, 268.94},
 	{ "q2dm1", "machine_jugg",{ 526,1407,768 }, 358.47 },
 	{ "q2dm1", "machine_phd",{ 1578,950, 1024 }, 360 },
-	{ "q2dm1", "machine_staminup",{ -75,815, 448 }, 357.379 },
+	{ "q2dm1", "machine_staminup",{ -75,893, 448 }, 357.379 },
 	{ "q2dm1", "machine_doubletap",{ 1503, -3, 640 }, 178.03 },
 	{ "q2dm1", "machine_pack",{ 250, -404, 448 }, 90 },
 

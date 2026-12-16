@@ -342,6 +342,11 @@ typedef struct
 	int			body_que;			// dead bodies
 
 	int			power_cubes;		// ugly necessity for coop
+	int			cur_round;
+	int			zombies_to_spawn;
+	float		next_zombie_spawn;
+	float		break_end;
+	qboolean	is_round_active;
 } level_locals_t;
 
 
@@ -906,6 +911,7 @@ struct gclient_s
 	qboolean	showscores;			// set layout stat
 	qboolean	showinventory;		// set layout stat
 	qboolean	showhelp;
+	int			screen;
 	qboolean	showhelpicon;
 
 	int			ammo_index;
@@ -1130,6 +1136,7 @@ struct edict_s
 	// common data blocks
 	moveinfo_t		moveinfo;
 	monsterinfo_t	monsterinfo;
+	float last_time_player_seen;
 };
 
 #include "g_zombies.h"

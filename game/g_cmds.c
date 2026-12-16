@@ -1005,6 +1005,10 @@ void ClientCommand (edict_t *ent)
 		Cmd_SPQuickrevive_f(ent);
 	else if (Q_stricmp(cmd, "dropbox") == 0)
 		Drop_MysteryBox(ent);
+	else if (Q_stricmp(cmd, "countspawns") == 0)
+		CountSpots(ent);
+	else if (Q_stricmp(cmd, "spawnzombie") == 0)
+		Spawn_Zombie();
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

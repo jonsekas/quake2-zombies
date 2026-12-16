@@ -124,7 +124,6 @@ void SP_info_player_deathmatch(edict_t *self)
 {
 	if (!deathmatch->value)
 	{
-		G_FreeEdict (self);
 		return;
 	}
 	SP_misc_teleporter_dest (self);
@@ -1352,6 +1351,7 @@ void ClientBegin (edict_t *ent)
 			gi.bprintf (PRINT_HIGH, "%s entered the game\n", ent->client->pers.netname);
 		}
 	}
+	Show_Intro(ent);
 
 	// make sure all view stuff is valid
 	ClientEndServerFrame (ent);

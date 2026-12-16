@@ -405,6 +405,8 @@ void G_RunFrame (void)
 	// see if it is time to end a deathmatch
 	CheckDMRules ();
 
+	Round_Think();
+
 	// build the playerstate_t structures for all players
 	ClientEndServerFrames ();
 }
